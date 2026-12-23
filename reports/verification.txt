@@ -1,0 +1,31 @@
+Local project verification
+
+01_eda.ipynb: 19 code cells passed (9.3s)
+02_cleaning.ipynb: 15 code cells passed (3.8s)
+03_features.ipynb: 15 code cells passed (9.1s)
+04_kmeans.ipynb: 8 code cells passed (13.9s)
+05a_kmeans_tuning.ipynb: 4 code cells passed (26.3s)
+05b_agglomerative.ipynb: 6 code cells passed (9.7s)
+05c_dbscan.ipynb: 7 code cells passed (16.2s)
+06_profiles.ipynb: 11 code cells passed (5.7s)
+07_newer_models.ipynb: 5 code cells passed (13.7s)
+data/clean.csv: 21362 rows, same values as the delivered artifact
+data/features_scaled.csv: 21362 rows, same values as the delivered artifact
+data/kmeans_labels.csv: 21362 rows, same values as the delivered artifact
+data/segments.csv: 21362 rows, same values as the delivered artifact
+reports/segment_profiles.csv: 6 rows, same values as the delivered artifact
+website: same segment as notebook 04 for 21362 of 21362 houses
+website: the 6 example houses land in their own segment
+website: the sliders allow only valid values
+
+Re-executed notebook 05d in a fresh copy. All five code cells passed.
+
+Method,Clusters,Coverage (%),Silhouette,Davies-Bouldin,Calinski-Harabasz
+K-Means (random init),6,100.0,0.171,1.555,864.212
+Hierarchical (Ward),6,100.0,0.112,1.966,669.13
+DBSCAN,4,74.54,0.035,2.363,206.81
+Bisecting K-Means,6,100.0,0.127,1.918,737.56
+K-Means++,6,100.0,0.171,1.555,864.207
+
+The five-run comparison was replayed against all nine pinned dependencies and matched the delivered CSV.
+The website was checked in the browser. All 21,362 assignments matched the notebook.
