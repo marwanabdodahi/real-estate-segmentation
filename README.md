@@ -9,12 +9,12 @@ We group 21,362 house sales from King County, WA (2014-2015) into 6 segments by 
 
 | # | Name | ID | Part |
 |---|---|---|---|
-| 1 | Marwan Abdo Dahi Abdelghany (Team Leader) | 931250674 | Missing values, duplicates, outliers and MiniBatch K-Means (bonus, shared) |
+| 1 | Marwan Abdo Dahi Abdelghany (Team Leader) | 931250674 | Missing values, duplicates, outliers and HDBSCAN (bonus) |
 | 2 | Malak Tamer Abdelraouf Abdullah | 931240368 | Dataset, EDA and DBSCAN |
 | 3 | Mostafa Mahmoud Mohamed Mohamed | 931560115 | Agglomerative (Ward) and GridSearchCV |
 | 4 | Mahmoud Mohamed Saeed Mohamed | 931260137 | Encoding, scaling, K-Means++ (final model) and choosing k |
 | 5 | Abdullah Mohamed Abdelrazek Hamed | 931260135 | Bisecting K-Means, metrics and best model choice |
-| 6 | Mahmoud Mostafa Abdel Halim Mohamed | 931260136 | K-Means (random start), imbalance and MiniBatch K-Means (bonus, shared) |
+| 6 | Mahmoud Mostafa Abdel Halim Mohamed | 931260136 | K-Means (random start), imbalance and MiniBatch K-Means (bonus) |
 
 The cover sheet tasks, files and slides of each student are in `TEAM_DISTRIBUTION.md`.
 
@@ -45,20 +45,20 @@ Run them in order, each one uses what the one before saved.
 | `05c_dbscan` | main model 3: DBSCAN |
 | `05d_compare` | compare all five course runs on the same 5,000 houses, keep K-Means++ for the website |
 | `06_profiles` | describe and name the segments |
-| `07_newer_models` | bonus: MiniBatch K-Means |
+| `07_newer_models` | bonus: MiniBatch K-Means and HDBSCAN (newer versions of K-Means and DBSCAN) |
 
 ## Website (GUI)
 
 Double-click `website/index.html`. It opens in the browser, nothing to install.
 
-Pick a model (K-Means++ is our final one), then move the sliders or click the map, and the group of the house lights up. Click a group to load a typical house from it. Ward and DBSCAN can't predict a new house, so the page uses the group of the most similar house. The page also shows where the segment is and the 10 most similar houses that sold (similar in everything except the price). At the bottom there is a table with the scores of the 5 models and the bonus model. It predicts the segment, not the price.
+Pick a model (K-Means++ is our final one), then move the sliders or click the map, and the group of the house lights up. Click a group to load a typical house from it. Ward, DBSCAN and HDBSCAN can't predict a new house, so the page uses the group of the most similar house. The page also shows where the segment is and the 10 most similar houses that sold (similar in everything except the price). At the bottom there is a table with the scores of the 5 models and the 2 bonus models. It predicts the segment, not the price.
 
 | File in `website/` | What it does |
 |---|---|
 | `index.html` | the page |
 | `style.css` | colors and layout |
 | `script.js` | prepares the house like notebook 03, then finds its group with the picked model |
-| `data.js` | the 6 models, their scores and the houses |
+| `data.js` | the 7 models, their scores and the houses |
 | `make_data.py` | writes `data.js` from `models/`, `data/` and `reports/` (run it inside `website/`) |
 
 The website gives the same segment as notebook 04 for all 21,362 houses.

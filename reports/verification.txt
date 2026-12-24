@@ -8,12 +8,15 @@ Local project verification
 05b_agglomerative.ipynb: 6 code cells passed (9.7s)
 05c_dbscan.ipynb: 7 code cells passed (16.2s)
 06_profiles.ipynb: 11 code cells passed (5.7s)
-07_newer_models.ipynb: 5 code cells passed (13.7s)
+07_newer_models.ipynb: 9 code cells passed (16.4s)
 data/clean.csv: 21362 rows, same values as the delivered artifact
 data/features_scaled.csv: 21362 rows, same values as the delivered artifact
 data/kmeans_labels.csv: 21362 rows, same values as the delivered artifact
 data/segments.csv: 21362 rows, same values as the delivered artifact
 reports/segment_profiles.csv: 6 rows, same values as the delivered artifact
+data/hdbscan_labels.csv: 5000 rows, same values as the delivered artifact
+reports/newer_dbscan.csv: 2 rows, same values as the delivered artifact
+reports/newer_models.csv: 2 rows, same scores as the delivered artifact (the times change every run)
 website: same segment as notebook 04 for 21362 of 21362 houses
 website: the 6 example houses land in their own segment
 website: the sliders allow only valid values

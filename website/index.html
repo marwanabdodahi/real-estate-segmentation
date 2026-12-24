@@ -74,9 +74,11 @@
     <table id="scores"></table>
     <p>All scores are on the same 5,000 houses. K-Means and K-Means++ are the same model with a different start,
        and they are tied for the best scores. We kept K-Means++ because it is the default start in scikit-learn.
-       "Houses in a group" is not accuracy: DBSCAN leaves some houses out as noise, the other models never do.</p>
-    <p>MiniBatch K-Means is our bonus, a faster version of K-Means for very big data. It was trained on all the houses.
+       "Houses in a group" is not accuracy: DBSCAN and HDBSCAN leave some houses out as noise, the other models never do.</p>
+    <p>We have 2 bonus models. MiniBatch K-Means is K-Means that looks at small batches of houses. It was trained on all the houses.
        Its scores are lower and its groups are less stable, so we kept K-Means++.</p>
+    <p>HDBSCAN is a newer version of DBSCAN. It finds almost the same groups but keeps more houses (83% instead of 75%).
+       K-Means++ still has much better scores.</p>
   </section>
 
   <script src="data.js"></script>

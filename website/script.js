@@ -1,7 +1,7 @@
 // features, mean, std, comparison, models and houses come from data.js
 // every house is a list of the 14 features in the order of notebook 03
 
-// the colors of the 6 segments, the last one is for the DBSCAN noise
+// the colors of the 6 segments, the last one is for the noise of DBSCAN and HDBSCAN
 const colors = ["#0a6ebd", "#7a46a8", "#2f8052", "#966600", "#c24a33", "#c2407f", "#4d6570"];
 
 // the K-Means++ segments
@@ -23,6 +23,8 @@ const modelNotes = {
     "so your house gets the group of the most similar house.",
   "Bisecting K-Means": "Splits the houses in two, again and again, until there are 6 groups. Your house follows the splits.",
   "MiniBatch K-Means (bonus)": "K-Means trained on small batches of houses. Your house goes to the nearest center.",
+  "HDBSCAN (bonus)": "A newer DBSCAN that leaves fewer houses as noise. It can't predict a new house, " +
+    "so your house gets the group of the most similar house.",
 };
 
 const cities = {
@@ -87,7 +89,7 @@ function findGroup(house) {
     return node.group;
   }
 
-  // Ward and DBSCAN: the group of the most similar house (null = the model didn't see this house)
+  // Ward, DBSCAN and HDBSCAN: the group of the most similar house (null = the model didn't see this house)
   let best = Infinity, group = 0;
   preparedHouses.forEach((other, i) => {
     if (model.groups[i] === null) return;
@@ -221,7 +223,7 @@ function showGroups() {
   });
 }
 
-// the scores of the 5 models and the bonus one
+// the scores of the 5 models and the 2 bonus ones
 function showScores() {
   const rows = comparison.map(row => {
     const chosen = row["Method"] === "K-Means++";

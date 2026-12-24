@@ -1,4 +1,4 @@
-# writes data.js: the houses, the 6 models and their scores, so the website can use them
+# writes data.js: the houses, the 7 models and their scores, so the website can use them
 import json
 import joblib
 import numpy as np
@@ -25,7 +25,7 @@ bisecting = BisectingKMeans(init="random", bisecting_strategy="biggest_inertia",
 minibatch = MiniBatchKMeans(batch_size=1024, **settings).fit(X)                            # notebook 07
 
 
-# Ward and DBSCAN only have groups for the 5,000 houses of the sample
+# Ward, DBSCAN and HDBSCAN only have groups for the 5,000 houses of the sample
 def read_labels(file):
     labels = pd.read_csv(file)
     return pd.Series(labels["cluster"].values, index=labels["row"]).reindex(X.index)
@@ -33,6 +33,7 @@ def read_labels(file):
 
 ward_groups = read_labels("../data/agg_labels.csv")                                        # notebook 05b
 dbscan_groups = read_labels("../data/dbscan_labels.csv").replace(-1, 4)                    # notebook 05c, 4 = noise
+hdbscan_groups = read_labels("../data/hdbscan_labels.csv").replace(-1, 4)                  # notebook 07, 4 = noise
 
 
 # the splits of Bisecting K-Means: every node has a center and two smaller nodes
@@ -82,23 +83,30 @@ models = [
     make_model("DBSCAN", dbscan_groups),
     make_model("Bisecting K-Means", bisecting.predict(X), splits=get_splits(bisecting._bisecting_tree)),
     make_model("MiniBatch K-Means (bonus)", minibatch.predict(X), minibatch.cluster_centers_.tolist()),
+    make_model("HDBSCAN (bonus)", hdbscan_groups),
 ]
 
-# only the final model has real names, and the last DBSCAN group is the noise
+# only the final model has real names, and the last group of DBSCAN and HDBSCAN is the noise
 for group, name in zip(models[0]["info"], segment_names):
     group["name"], group["like"] = name, ""
-models[3]["info"][4].update({"name": "Noise", "like": "not in any group", "color": 6})
+for model in [models[3], models[6]]:
+    model["info"][4].update({"name": "Noise", "like": "not in any group", "color": 6})
 
 # ---------- the scores ----------
 comparison = pd.read_csv("../reports/comparison.csv").to_dict("records")                   # notebook 05d
-bonus = pd.read_csv("../reports/newer_models.csv", index_col=0).loc["MiniBatch K-Means"]   # notebook 07
-comparison.append({
-    "Method": "MiniBatch K-Means (bonus)",
-    "Coverage (%)": 100,
-    "Silhouette": bonus["silhouette (higher better)"],
-    "Davies-Bouldin": bonus["Davies-Bouldin (lower better)"],
-    "Calinski-Harabasz": bonus["Calinski-Harabasz (higher better)"],
-})
+minibatch_scores = pd.read_csv("../reports/newer_models.csv", index_col=0).loc["MiniBatch K-Means"]   # notebook 07
+hdbscan_scores = pd.read_csv("../reports/newer_dbscan.csv", index_col=0).loc["HDBSCAN"]               # notebook 07
+for name, coverage, scores in [
+    ("MiniBatch K-Means (bonus)", 100, minibatch_scores),
+    ("HDBSCAN (bonus)", hdbscan_scores["coverage % (higher better)"], hdbscan_scores),
+]:
+    comparison.append({
+        "Method": name,
+        "Coverage (%)": coverage,
+        "Silhouette": scores["silhouette (higher better)"],
+        "Davies-Bouldin": scores["Davies-Bouldin (lower better)"],
+        "Calinski-Harabasz": scores["Calinski-Harabasz (higher better)"],
+    })
 
 # ---------- save ----------
 scaler = joblib.load("../models/scaler.pkl")
